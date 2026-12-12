@@ -885,7 +885,9 @@ async function step2Next() {
   if (bdateRaw.length !== 8) { document.getElementById('bdayErr').textContent = '생년월일 8자리를 입력해주세요. (예: 19980523)'; return; }
   const by = bdateRaw.slice(0,4), bm = bdateRaw.slice(4,6), bd = bdateRaw.slice(6,8);
   const yr = parseInt(by), mo = parseInt(bm), dy = parseInt(bd);
-  if (yr < (extraParty ? 1987 : 1990) || yr > 2007 || mo < 1 || mo > 12 || dy < 1 || dy > 31) {
+  // 2027년 파티부터는 08년생까지 신청 가능
+  const maxBirthYear = (fd.date && fd.date >= '2027-01-01') ? 2008 : 2007;
+  if (yr < (extraParty ? 1987 : 1990) || yr > maxBirthYear || mo < 1 || mo > 12 || dy < 1 || dy > 31) {
     document.getElementById('bdayErr').textContent = '올바른 생년월일을 입력해주세요.'; return;
   }
   if (extraParty) {

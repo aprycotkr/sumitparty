@@ -473,7 +473,7 @@ function step2Next() {
   if (bdateRaw.length !== 8) { document.getElementById('bdayErr').textContent = '생년월일 8자리를 입력해주세요.'; return; }
   const by = bdateRaw.slice(0,4), bm = bdateRaw.slice(4,6), bd2 = bdateRaw.slice(6,8);
   const yr = parseInt(by), mo = parseInt(bm), dy = parseInt(bd2);
-  if (yr < 1990 || yr > 2007 || mo < 1 || mo > 12 || dy < 1 || dy > 31) {
+  if (yr < 1990 || yr > 2008 || mo < 1 || mo > 12 || dy < 1 || dy > 31) {
     document.getElementById('bdayErr').textContent = '올바른 생년월일을 입력해주세요.'; return;
   }
   document.getElementById('bdayErr').textContent = '';
