@@ -704,6 +704,10 @@ let extraParty = null;
 // 폼 데이터
 let isSundayForm = false;
 let isEarlyBirdApplied = false;
+// 크리스마스(12/24·12/25): 남성 65,000원 고정, 남성 얼리버드 미적용 (여성은 기존과 동일)
+const XMAS_MALE_PRICE_DATES = ['2026-12-24', '2026-12-25'];
+const XMAS_MALE_PRICE = 65000;
+let isXmasMalePrice = false;
 const fd = {
   phone: '', ticket: '1+2부', name: '', gender: '',
   byear: '', bmonth: '', bday: '',
@@ -776,6 +780,10 @@ const terms = [false, false, false];
             } else {
               CONFIG.PRICES['1+2부'] = { '남성': 61000, '여성': 40000 };
             }
+          }
+          if (!extraParty && XMAS_MALE_PRICE_DATES.includes(p)) {
+            isXmasMalePrice = true;
+            CONFIG.PRICES['1+2부'] = Object.assign({}, CONFIG.PRICES['1+2부'], { '남성': XMAS_MALE_PRICE });
           }
         }
       }
@@ -1010,7 +1018,7 @@ function selGender(el, g) {
   const pEl = document.getElementById('ticketOptPrice');
   const dEl2 = document.getElementById('ticketOptDesc');
   if (pEl && price) {
-    const label = (g === '남성' ? '남성 참가비' : '여성 참가비') + (isEarlyBirdApplied ? ' · 얼리버드' : '');
+    const label = (g === '남성' ? '남성 참가비' : '여성 참가비') + (isEarlyBirdApplied && !(isXmasMalePrice && g === '남성') ? ' · 얼리버드' : '');
     pEl.textContent = price.toLocaleString() + '원';
     if (dEl2) dEl2.textContent = label;
   }

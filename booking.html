@@ -318,6 +318,9 @@ function getMonthLabel(y, mo) {
   return MONTH_NAMES[mo];
 }
 
+// 크리스마스(12/24·12/25): 남성 65,000원, 남성 얼리버드 미적용 (여성은 기존과 동일)
+const XMAS_MALE_PRICE_DATES = ['2026-12-24','2026-12-25'];
+
 function isEarlyBird(ds) {
   const today = new Date(); today.setHours(0,0,0,0);
   const party = new Date(ds + 'T00:00:00');
@@ -514,6 +517,10 @@ function renderSchedule() {
         ? ebDate
           ? `<div class="info-price"><span class="info-price-eb">얼리버드</span>남 <s>55,000</s> <strong>53,000원</strong> &nbsp;·&nbsp; 여 <s>45,000</s> <strong>40,000원</strong></div>`
           : `<div class="info-price">남성 55,000원 &nbsp;·&nbsp; 여성 45,000원</div>`
+        : XMAS_MALE_PRICE_DATES.includes(selectedDate.ds)
+        ? ebDate
+          ? `<div class="info-price">남 <strong>65,000원</strong> &nbsp;·&nbsp; <span class="info-price-eb">얼리버드</span>여 <s>45,000</s> <strong>40,000원</strong></div>`
+          : `<div class="info-price">남성 65,000원 &nbsp;·&nbsp; 여성 45,000원</div>`
         : ebDate
           ? `<div class="info-price"><span class="info-price-eb">얼리버드</span>남 <s>63,000</s> <strong>61,000원</strong> &nbsp;·&nbsp; 여 <s>45,000</s> <strong>40,000원</strong></div>`
           : `<div class="info-price">남성 63,000원 &nbsp;·&nbsp; 여성 45,000원</div>`;
@@ -542,7 +549,7 @@ function renderSchedule() {
 function selectDateCard(ds, y, mo, d, dow, key) {
   selectedDate = { ds, y, mo, d, dow, key: key || ds };
   renderSchedule();
-  if (typeof fbq !== 'undefined') fbq('track','AddToCart',{content_name:'파티 날짜 선택',content_category:'파티',currency:'KRW',value:(EXTRA_PARTIES.find(x=>x.key===key)||{}).priceM||((dow===0||ds==='2026-09-23'||ds==='2026-09-24')?55000:63000)});
+  if (typeof fbq !== 'undefined') fbq('track','AddToCart',{content_name:'파티 날짜 선택',content_category:'파티',currency:'KRW',value:(EXTRA_PARTIES.find(x=>x.key===key)||{}).priceM||(XMAS_MALE_PRICE_DATES.includes(ds)?65000:(dow===0||ds==='2026-09-23'||ds==='2026-09-24')?55000:63000)});
   setTimeout(() => {
     const panel = document.querySelector('.info-panel');
     if (panel) panel.scrollIntoView({ behavior:'smooth', block:'nearest' });
